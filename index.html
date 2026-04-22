@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Undangan Pernikahan - Arif & Sinta</title>
+
+        <!-- Bootstrap 5 CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+        <!-- Bootstrap Icons -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+            rel="stylesheet">
+
+        <!-- Custom CSS -->
+        <link href="style.css" rel="stylesheet">
+    </head>
+    <body>
+
+        <!-- ============================================ -->
+        <!-- OPENING SECTION -->
+        <!-- ============================================ -->
+        <section id="opening"
+            class="vh-100 d-flex flex-column justify-content-center align-items-center text-center">
+            <!-- Decorative Floating Elements -->
+            <div class="ornament">&#10047;</div>
+            <div class="ornament">&#10047;</div>
+            <div class="ornament">&#10047;</div>
+            <div class="ornament">&#10047;</div>
+
+            <div class="opening-content px-3 px-md-5">
+                <p class="section-subtitle mb-2 mb-md-3">THE WEDDING OF</p>
+                <h1
+                    class="font-display display-4 display-md-1 fw-bold mb-3 mb-md-4"
+                    style="color: var(--rose-gold-dark);">
+                    Arif <span class="hero-ampersand">&amp;</span> Sinta
+                </h1>
+
+                <div class="opening-line mx-auto mb-4 mb-md-5"></div>
+
+                <p class="lead mb-4 mb-md-5"
+                    style="color: var(--text-muted);">Kamis, 18 Juni 2026</p>
+
+                <p class="small mb-3 mb-md-4" style="color: var(--text-muted);">
+                    Kepada Yth.<br>
+                    <strong
+                        style="color: var(--rose-gold-dark);">Bapak/Ibu/Saudara/i</strong>
+                </p>
+
+                <button class="btn btn-open-invitation"
+                    onclick="openInvitation()">
+                    <i class="bi bi-envelope-paper me-2"></i>Buka Undangan
+                </button>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- MAIN CONTENT (hidden initially) -->
+        <!-- ============================================ -->
+        <div id="main-content" class="d-none">
+
+            <!-- ============================================ -->
+            <!-- NAVBAR -->
+            <!-- ============================================ -->
+            <nav id="mainNav" class="wedding-navbar">
+                <div class="container">
+                    <div
+                        class="d-flex align-items-center justify-content-between">
+                        <!-- Brand -->
+                        <a href="#hero" class="navbar-brand-wedding"
+                            onclick="scrollToSection('hero')">
+                            <span class="brand-names">A &amp; S</span>
+                        </a>
+
+                        <!-- Desktop Nav Links -->
+                        <div
+                            class="navbar-links-desktop d-none d-lg-flex align-items-center gap-1">
+                            <a href="#hero" class="nav-link-wedding active"
+                                data-section="hero"
+                                onclick="scrollToSection('hero')">
+                                <i
+                                    class="bi bi-house-heart me-1"></i><span>Beranda</span>
+                            </a>
+                            <a href="#story" class="nav-link-wedding"
+                                data-section="story"
+                                onclick="scrollToSection('story')">
+                                <i
+                                    class="bi bi-book-heart me-1"></i><span>Cerita</span>
+                            </a>
+                            <a href="#acara" class="nav-link-wedding"
+                                data-section="acara"
+                                onclick="scrollToSection('acara')">
+                                <i
+                                    class="bi bi-calendar-event me-1"></i><span>Acara</span>
+                            </a>
+                            <a href="#galeri" class="nav-link-wedding"
+                                data-section="galeri"
+                                onclick="scrollToSection('galeri')">
+                                <i
+                                    class="bi bi-images me-1"></i><span>Galeri</span>
+                            </a>
+                            <a href="#hadiah" class="nav-link-wedding"
+                                data-section="hadiah"
+                                onclick="scrollToSection('hadiah')">
+                                <i
+                                    class="bi bi-gift me-1"></i><span>Hadiah</span>
+                            </a>
+                            <a href="#rsvp"
+                                class="nav-link-wedding nav-link-cta"
+                                data-section="rsvp"
+                                onclick="scrollToSection('rsvp')">
+                                <i
+                                    class="bi bi-envelope-check me-1"></i><span>RSVP</span>
+                            </a>
+                        </div>
+
+                        <!-- Mobile Hamburger -->
+                        <button class="navbar-hamburger d-lg-none"
+                            onclick="toggleMobileNav()" aria-label="Menu">
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                            <span class="hamburger-line"></span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Mobile Menu Overlay (OUTSIDE nav to avoid transform containment) -->
+            <div id="mobileNavOverlay" class="mobile-nav-overlay"
+                onclick="closeMobileNav()"></div>
+
+            <!-- Mobile Menu Panel (OUTSIDE nav to avoid transform containment) -->
+            <div id="mobileNavPanel" class="mobile-nav-panel">
+                <div class="mobile-nav-header">
+                    <span class="brand-names">Arif &amp; Sinta</span>
+                    <button class="mobile-nav-close" onclick="closeMobileNav()">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                <div class="mobile-nav-body">
+                    <a href="#hero" class="mobile-nav-link" data-section="hero"
+                        onclick="closeMobileNav(); scrollToSection('hero')">
+                        <i class="bi bi-house-heart"></i>
+                        <span>Beranda</span>
+                    </a>
+                    <a href="#story" class="mobile-nav-link"
+                        data-section="story"
+                        onclick="closeMobileNav(); scrollToSection('story')">
+                        <i class="bi bi-book-heart"></i>
+                        <span>Cerita</span>
+                    </a>
+                    <a href="#acara" class="mobile-nav-link"
+                        data-section="acara"
+                        onclick="closeMobileNav(); scrollToSection('acara')">
+                        <i class="bi bi-calendar-event"></i>
+                        <span>Acara</span>
+                    </a>
+                    <a href="#galeri" class="mobile-nav-link"
+                        data-section="galeri"
+                        onclick="closeMobileNav(); scrollToSection('galeri')">
+                        <i class="bi bi-images"></i>
+                        <span>Galeri</span>
+                    </a>
+                    <a href="#maps" class="mobile-nav-link" data-section="maps"
+                        onclick="closeMobileNav(); scrollToSection('maps')">
+                        <i class="bi bi-geo-alt"></i>
+                        <span>Lokasi</span>
+                    </a>
+                    <a href="#hadiah" class="mobile-nav-link"
+                        data-section="hadiah"
+                        onclick="closeMobileNav(); scrollToSection('hadiah')">
+                        <i class="bi bi-gift"></i>
+                        <span>Hadiah</span>
+                    </a>
+                    <a href="#rsvp" class="mobile-nav-link mobile-nav-link-cta"
+                        data-section="rsvp"
+                        onclick="closeMobileNav(); scrollToSection('rsvp')">
+                        <i class="bi bi-envelope-check"></i>
+                        <span>RSVP</span>
+                    </a>
+                </div>
+                <div class="mobile-nav-footer">
+                    <p class="small">18 Juni 2026</p>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- HERO SECTION -->
+            <!-- ============================================ -->
+            <section id="hero"
+                class="position-relative overflow-hidden py-4 py-md-5">
+                <img src="img/hero-bg.png" alt="Hero" class="hero-bg">
+                <div class="hero-overlay"></div>
+
+                <div class="container position-relative z-1 py-4 py-md-5">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-8 col-lg-6 text-center">
+                            <p class="hero-bismillah mb-3 mb-md-4 reveal">
+                                بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+                            </p>
+                            <p class="lead mb-4 mb-md-5 reveal"
+                                style="color: var(--text-muted);">
+                                Assalamu'alaikum Warahmatullahi Wabarakatuh
+                            </p>
+
+                            <p class="small mb-3 mb-md-4 reveal"
+                                style="color: var(--text-muted);">
+                                Dengan memohon rahmat dan ridho Allah SWT
+                            </p>
+
+                            <h2
+                                class="font-display display-5 display-md-3 fw-bold mb-3 mb-md-4 hero-names"
+                                style="color: var(--text-dark);">
+                                Arif Rahman
+                            </h2>
+
+                            <div
+                                class="d-flex justify-content-center align-items-center gap-3 my-4 my-md-5 reveal">
+                                <span
+                                    style="height:1px; width:40px; background: linear-gradient(90deg, transparent, var(--rose-gold));"></span>
+                                <span class="hero-ampersand font-script"
+                                    style="font-size: 2.5rem;">&amp;</span>
+                                <span
+                                    style="height:1px; width:40px; background: linear-gradient(90deg, var(--rose-gold), transparent);"></span>
+                            </div>
+
+                            <h2
+                                class="font-display display-5 display-md-3 fw-bold mb-4 mb-md-5 hero-names"
+                                style="color: var(--text-dark);">
+                                Sinta Dewi
+                            </h2>
+
+                            <div class="reveal mb-4 mb-md-5">
+                                <span class="hero-date-badge">
+                                    <i
+                                        class="bi bi-calendar-heart me-2"></i>Kamis,
+                                    18 Juni 2026
+                                </span>
+                            </div>
+
+                            <!-- Countdown -->
+                            <div
+                                class="d-flex justify-content-center gap-2 gap-md-3 reveal stagger-children">
+                                <div class="countdown-box">
+                                    <div id="days"
+                                        class="countdown-number display-5 display-md-4">00</div>
+                                    <div class="countdown-label">Hari</div>
+                                </div>
+                                <div class="countdown-box">
+                                    <div id="hours"
+                                        class="countdown-number display-5 display-md-4">00</div>
+                                    <div class="countdown-label">Jam</div>
+                                </div>
+                                <div class="countdown-box">
+                                    <div id="minutes"
+                                        class="countdown-number display-5 display-md-4">00</div>
+                                    <div class="countdown-label">Menit</div>
+                                </div>
+                                <div class="countdown-box">
+                                    <div id="seconds"
+                                        class="countdown-number display-5 display-md-4">00</div>
+                                    <div class="countdown-label">Detik</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- RING SECTION -->
+            <!-- ============================================ -->
+            <section id="ring-section" class="py-5 py-md-5">
+                <div class="container text-center">
+                    <div class="reveal-scale">
+                        <div class="ring-image-wrapper">
+                            <img src="img/ring.png" alt="Wedding Ring"
+                                class="ring-image img-fluid">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- STORY SECTION -->
+            <!-- ============================================ -->
+            <section id="story" class="py-5 py-md-5">
+                <div class="container">
+                    <!-- Section Header -->
+                    <div class="row justify-content-center mb-5 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6 text-center">
+                            <p class="section-subtitle reveal">OUR LOVE
+                                STORY</p>
+                            <h2
+                                class="section-title display-6 display-md-4 reveal">Cerita
+                                Kami</h2>
+                            <div class="section-divider mt-3 reveal">
+                                <div class="divider-line mb-2"></div>
+                                <span class="divider-icon"><i
+                                        class="bi bi-heart-fill"></i></span>
+                                <div class="divider-line mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 1 -->
+                    <div
+                        class="row justify-content-center align-items-center mb-4 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6">
+                            <div class="story-card reveal-left">
+                                <div class="row g-0 flex-column flex-md-row">
+                                    <div
+                                        class="col-12 col-md-5 overflow-hidden">
+                                        <img src="img/story1.png"
+                                            alt="Pertama Bertemu"
+                                            class="story-img img-fluid">
+                                    </div>
+                                    <div class="col-12 col-md-7">
+                                        <div class="p-3 p-md-4 p-lg-5">
+                                            <span
+                                                class="story-badge mb-2 d-inline-block">2019</span>
+                                            <h3
+                                                class="story-title h4 h-md-3 mb-2 mb-md-3">Pertama
+                                                Bertemu</h3>
+                                            <p class="story-text">
+                                                Kami pertama kali bertemu di
+                                                sebuah acara seminar kampus.
+                                                Arif yang saat itu menjadi
+                                                pembicara menarik perhatian
+                                                Sinta dengan kecerdasan dan
+                                                ketulusannya. Percakapan singkat
+                                                setelah acara menjadi awal dari
+                                                segalanya, sebuah takdir yang
+                                                indah yang telah Allah tuliskan.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 2 -->
+                    <div
+                        class="row justify-content-center align-items-center mb-4 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6">
+                            <div class="story-card reveal-right">
+                                <div
+                                    class="row g-0 flex-column flex-md-row-reverse">
+                                    <div
+                                        class="col-12 col-md-5 overflow-hidden">
+                                        <img src="img/story2.png" alt="Lamaran"
+                                            class="story-img img-fluid">
+                                    </div>
+                                    <div class="col-12 col-md-7">
+                                        <div class="p-3 p-md-4 p-lg-5">
+                                            <span
+                                                class="story-badge mb-2 d-inline-block">2024</span>
+                                            <h3
+                                                class="story-title h4 h-md-3 mb-2 mb-md-3">Lamaran</h3>
+                                            <p class="story-text">
+                                                Setelah lima tahun menjalani
+                                                hubungan penuh cinta dan
+                                                pengertian, Arif akhirnya
+                                                melamar Sinta pada malam tahun
+                                                baru 2024. Dengan penuh
+                                                kebahagiaan dan doa restu dari
+                                                kedua keluarga, kami memutuskan
+                                                untuk melanjutkan ke jenjang
+                                                pernikahan yang lebih sakral.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 3 -->
+                    <div
+                        class="row justify-content-center align-items-center mb-4 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6">
+                            <div class="story-card reveal-left">
+                                <div class="row g-0 flex-column flex-md-row">
+                                    <div
+                                        class="col-12 col-md-5 overflow-hidden">
+                                        <img src="img/story3.png"
+                                            alt="Persiapan"
+                                            class="story-img img-fluid">
+                                    </div>
+                                    <div class="col-12 col-md-7">
+                                        <div class="p-3 p-md-4 p-lg-5">
+                                            <span
+                                                class="story-badge mb-2 d-inline-block">2025</span>
+                                            <h3
+                                                class="story-title h4 h-md-3 mb-2 mb-md-3">Persiapan
+                                                Pernikahan</h3>
+                                            <p class="story-text">
+                                                Dengan penuh semangat dan cinta,
+                                                kami bersama-sama menyiapkan
+                                                segala kebutuhan pernikahan.
+                                                Dari memilih tempat, mendesain
+                                                undangan, hingga mempersiapkan
+                                                segala detail acara. Setiap
+                                                proses menjadi kenangan indah
+                                                yang semakin menguatkan ikatan
+                                                cinta kami.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Story 4 -->
+                    <div
+                        class="row justify-content-center align-items-center mb-4 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6">
+                            <div class="story-card reveal-right">
+                                <div
+                                    class="row g-0 flex-column flex-md-row-reverse">
+                                    <div
+                                        class="col-12 col-md-5 overflow-hidden">
+                                        <img src="img/story4.png"
+                                            alt="Hari Bahagia"
+                                            class="story-img img-fluid">
+                                    </div>
+                                    <div class="col-12 col-md-7">
+                                        <div class="p-3 p-md-4 p-lg-5">
+                                            <span
+                                                class="story-badge mb-2 d-inline-block">2025</span>
+                                            <h3
+                                                class="story-title h4 h-md-3 mb-2 mb-md-3">Hari
+                                                Bahagia</h3>
+                                            <p class="story-text">
+                                                Dan akhirnya, hari yang kami
+                                                tunggu-tunggu tiba. Dengan izin
+                                                Allah SWT, kami akan mengucapkan
+                                                janji suci pernikahan di hadapan
+                                                keluarga dan sahabat. Semoga
+                                                pernikahan ini menjadi awal
+                                                kebahagiaan yang abadi hingga
+                                                Jannah, aamiin.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- ACARA SECTION -->
+            <!-- ============================================ -->
+            <section id="acara" class="py-5 py-md-5">
+                <div class="container">
+                    <!-- Section Header -->
+                    <div class="row justify-content-center mb-5 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6 text-center">
+                            <p class="section-subtitle reveal">WEDDING EVENT</p>
+                            <h2
+                                class="section-title display-6 display-md-4 reveal">Rangkaian
+                                Acara</h2>
+                            <div class="section-divider mt-3 reveal">
+                                <div class="divider-line mb-2"></div>
+                                <span class="divider-icon"><i
+                                        class="bi bi-calendar-event"></i></span>
+                                <div class="divider-line mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Events -->
+                    <div
+                        class="row g-3 g-md-4 g-lg-5 justify-content-center mb-4 mb-md-5">
+                        <!-- Akad Nikah -->
+                        <div class="col-12 col-md-6 col-lg-5 reveal-left">
+                            <div class="event-card p-4 p-md-5 text-center">
+                                <div class="event-icon">
+                                    <i class="bi bi-book"></i>
+                                </div>
+                                <h3 class="event-title">Akad Nikah</h3>
+                                <div class="d-flex flex-column gap-1">
+                                    <div class="event-detail">
+                                        <i class="bi bi-calendar3"></i>
+                                        <span>Sabtu, 20 Desember 2025</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="bi bi-clock"></i>
+                                        <span>08:00 - 10:00 WIB</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span>Masjid Agung Al-Ikhlas</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="bi bi-pin-map"></i>
+                                        <span>Jl. Merdeka No. 1, Jakarta
+                                            Pusat</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Resepsi -->
+                        <div class="col-12 col-md-6 col-lg-5 reveal-right">
+                            <div class="event-card p-4 p-md-5 text-center">
+                                <div class="event-icon">
+                                    <i class="bi bi-people"></i>
+                                </div>
+                                <h3 class="event-title">Resepsi</h3>
+                                <div class="d-flex flex-column gap-1">
+                                    <div class="event-detail">
+                                        <i class="bi bi-calendar3"></i>
+                                        <span>Sabtu, 20 Desember 2025</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="bi bi-clock"></i>
+                                        <span>11:00 - 14:00 WIB</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span>Ballroom Hotel Grand
+                                            Mercure</span>
+                                    </div>
+                                    <div class="event-detail">
+                                        <i class="bi bi-pin-map"></i>
+                                        <span>Jl. Hayam Wuruk No. 123,
+                                            Jakarta</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save to Calendar -->
+                    <div class="row justify-content-center reveal">
+                        <div class="col-12 col-md-8 col-lg-6 text-center">
+                            <div
+                                class="d-flex flex-column flex-md-row gap-2 gap-md-3 justify-content-center">
+                                <a href="#" class="btn-save-calendar">
+                                    <i class="bi bi-calendar-plus"></i> Simpan
+                                    Akad
+                                </a>
+                                <a href="#" class="btn-save-calendar">
+                                    <i class="bi bi-calendar-plus"></i> Simpan
+                                    Resepsi
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- GALERI SECTION -->
+            <!-- ============================================ -->
+            <section id="galeri" class="py-5 py-md-5">
+                <div class="container">
+                    <!-- Section Header -->
+                    <div class="row justify-content-center mb-5 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6 text-center">
+                            <p class="section-subtitle reveal">OUR GALLERY</p>
+                            <h2
+                                class="section-title display-6 display-md-4 reveal">Galeri
+                                Foto</h2>
+                            <div class="section-divider mt-3 reveal">
+                                <div class="divider-line mb-2"></div>
+                                <span class="divider-icon"><i
+                                        class="bi bi-images"></i></span>
+                                <div class="divider-line mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 g-md-3">
+                        <div
+                            class="col-6 col-md-4 col-lg-3 reveal stagger-children">
+                            <div class="gallery-item" onclick="showGallery(0)">
+                                <img src="img/gallery1.jpg" alt="Gallery 1"
+                                    class="img-fluid">
+                                <div class="gallery-overlay"><i
+                                        class="bi bi-zoom-in"></i></div>
+                            </div>
+                        </div>
+                        <div
+                            class="col-6 col-md-4 col-lg-3 reveal stagger-children">
+                            <div class="gallery-item" onclick="showGallery(1)">
+                                <img src="img/gallery2.jpg" alt="Gallery 2"
+                                    class="img-fluid">
+                                <div class="gallery-overlay"><i
+                                        class="bi bi-zoom-in"></i></div>
+                            </div>
+                        </div>
+                        <div
+                            class="col-6 col-md-4 col-lg-3 reveal stagger-children">
+                            <div class="gallery-item" onclick="showGallery(2)">
+                                <img src="img/gallery3.jpg" alt="Gallery 3"
+                                    class="img-fluid">
+                                <div class="gallery-overlay"><i
+                                        class="bi bi-zoom-in"></i></div>
+                            </div>
+                        </div>
+                        <div
+                            class="col-6 col-md-4 col-lg-3 reveal stagger-children">
+                            <div class="gallery-item" onclick="showGallery(3)">
+                                <img src="img/gallery4.jpg" alt="Gallery 4"
+                                    class="img-fluid">
+                                <div class="gallery-overlay"><i
+                                        class="bi bi-zoom-in"></i></div>
+                            </div>
+                        </div>
+                        <div
+                            class="col-6 col-md-4 col-lg-3 reveal stagger-children">
+                            <div class="gallery-item" onclick="showGallery(4)">
+                                <img src="img/gallery5.jpg" alt="Gallery 5"
+                                    class="img-fluid">
+                                <div class="gallery-overlay"><i
+                                        class="bi bi-zoom-in"></i></div>
+                            </div>
+                        </div>
+                        <div
+                            class="col-6 col-md-4 col-lg-3 reveal stagger-children">
+                            <div class="gallery-item" onclick="showGallery(5)">
+                                <img src="img/gallery6.jpg" alt="Gallery 6"
+                                    class="img-fluid">
+                                <div class="gallery-overlay"><i
+                                        class="bi bi-zoom-in"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gallery Modal -->
+            <div class="modal fade" id="galleryModal" tabindex="-1"
+                aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content modal-content-gallery">
+                        <div class="modal-header">
+                            <h5 class="modal-title font-display"
+                                style="color: var(--rose-gold-dark);">Galeri
+                                Foto</h5>
+                            <button type="button" class="btn-close"
+                                data-bs-dismiss="modal"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body p-3 text-center">
+                            <img id="modalImage" src alt="Gallery"
+                                class="img-fluid rounded-3">
+                        </div>
+                        <div class="modal-footer justify-content-center gap-2">
+                            <button class="btn btn-gallery-nav"
+                                onclick="prevGallery()">
+                                <i class="bi bi-chevron-left me-1"></i>
+                                Sebelumnya
+                            </button>
+                            <button class="btn btn-gallery-nav"
+                                onclick="nextGallery()">
+                                Selanjutnya <i
+                                    class="bi bi-chevron-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============================================ -->
+            <!-- MAPS SECTION -->
+            <!-- ============================================ -->
+            <section id="maps" class="py-5 py-md-5">
+                <div class="container">
+                    <!-- Section Header -->
+                    <div class="row justify-content-center mb-5 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6 text-center">
+                            <p class="section-subtitle reveal">LOCATION</p>
+                            <h2
+                                class="section-title display-6 display-md-4 reveal">Lokasi
+                                Acara</h2>
+                            <div class="section-divider mt-3 reveal">
+                                <div class="divider-line mb-2"></div>
+                                <span class="divider-icon"><i
+                                        class="bi bi-geo-alt"></i></span>
+                                <div class="divider-line mt-2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Akad Map -->
+                    <div class="row justify-content-center mb-4 mb-md-5">
+                        <div class="col-12 col-md-10 col-lg-8 reveal">
+                            <h4 class="map-title text-center mb-3">
+                                <i class="bi bi-book me-2"></i>Akad Nikah -
+                                Masjid Agung Al-Ikhlas
+                            </h4>
+                            <div class="map-wrapper ratio ratio-16x9">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.6!2d106.83!3d-6.17!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTAnMTIuMCJTIDEwNsKwNDknNDguMCJF!5e0!3m2!1sid!2sid!4v1234567890"
+                                    allowfullscreen loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    title="Lokasi Akad"></iframe>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resepsi Map -->
+                    <div class="row justify-content-center reveal">
+                        <div class="col-12 col-md-10 col-lg-8">
+                            <h4 class="map-title text-center mb-3">
+                                <i class="bi bi-people me-2"></i>Resepsi -
+                                Ballroom Hotel Grand Mercure
+                            </h4>
+                            <div class="map-wrapper ratio ratio-16x9">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2!2d106.81!3d-6.18!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTAnNDguMCJTIDEwNsKwNDgnMzYuMCJF!5e0!3m2!1sid!2sid!4v1234567890"
+                                    allowfullscreen loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    title="Lokasi Resepsi"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- GIFT / HADIAH SECTION -->
+            <!-- ============================================ -->
+            <section id="hadiah" class="py-5 py-md-5">
+                <div class="container">
+                    <!-- Section Header -->
+                    <div class="row justify-content-center mb-5 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6 text-center">
+                            <p class="section-subtitle reveal">WEDDING GIFT</p>
+                            <h2
+                                class="section-title display-6 display-md-4 reveal">Hadiah
+                                Pernikahan</h2>
+                            <div class="section-divider mt-3 reveal">
+                                <div class="divider-line mb-2"></div>
+                                <span class="divider-icon"><i
+                                        class="bi bi-gift"></i></span>
+                                <div class="divider-line mt-2"></div>
+                            </div>
+                            <p class="lead mt-3 reveal"
+                                style="color: var(--text-muted);">
+                                Doa restu Anda merupakan karunia yang sangat
+                                berarti bagi kami.<br>
+                                Namun jika Anda ingin memberikan tanda kasih,
+                                kami menyediakan amplop digital.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bank Transfer Cards -->
+                    <div class="row g-3 g-md-4 g-lg-5 justify-content-center">
+                        <!-- BCA -->
+                        <div
+                            class="col-12 col-md-6 col-lg-4 reveal stagger-children">
+                            <div class="gift-card p-4 p-md-5">
+                                <div class="bank-logo">BCA</div>
+                                <h4 class="bank-name h5 mb-1">Bank BCA</h4>
+                                <p class="account-name mb-3">a.n. Arif
+                                    Rahman</p>
+                                <div class="account-number-wrapper">
+                                    <code class="account-number"
+                                        id="bca-number">1234 5678 9012</code>
+                                    <button class="btn-copy"
+                                        onclick="copyToClipboard('123456789012', this)"
+                                        title="Salin">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                </div>
+                                <div class="qr-wrapper">
+                                    <img
+                                        src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BCA-123456789012-Arif%20Rahman"
+                                        alt="QR BCA">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mandiri -->
+                        <div
+                            class="col-12 col-md-6 col-lg-4 reveal stagger-children">
+                            <div class="gift-card p-4 p-md-5">
+                                <div class="bank-logo"
+                                    style="font-size: 0.95rem;">MANDIRI</div>
+                                <h4 class="bank-name h5 mb-1">Bank Mandiri</h4>
+                                <p class="account-name mb-3">a.n. Sinta Dewi</p>
+                                <div class="account-number-wrapper">
+                                    <code class="account-number"
+                                        id="mandiri-number">9876 5432
+                                        1098</code>
+                                    <button class="btn-copy"
+                                        onclick="copyToClipboard('987654321098', this)"
+                                        title="Salin">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                </div>
+                                <div class="qr-wrapper">
+                                    <img
+                                        src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=MANDIRI-987654321098-Sinta%20Dewi"
+                                        alt="QR Mandiri">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BNI -->
+                        <div
+                            class="col-12 col-md-6 col-lg-4 reveal stagger-children">
+                            <div class="gift-card p-4 p-md-5">
+                                <div class="bank-logo">BNI</div>
+                                <h4 class="bank-name h5 mb-1">Bank BNI</h4>
+                                <p class="account-name mb-3">a.n. Arif
+                                    Rahman</p>
+                                <div class="account-number-wrapper">
+                                    <code class="account-number"
+                                        id="bni-number">0123 4567 8901</code>
+                                    <button class="btn-copy"
+                                        onclick="copyToClipboard('012345678901', this)"
+                                        title="Salin">
+                                        <i class="bi bi-clipboard"></i>
+                                    </button>
+                                </div>
+                                <div class="qr-wrapper">
+                                    <img
+                                        src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BNI-012345678901-Arif%20Rahman"
+                                        alt="QR BNI">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- E-Wallet -->
+                    <div class="row justify-content-center mt-4 mt-md-5">
+                        <div class="col-12 col-md-8 col-lg-6 reveal">
+                            <div class="ewallet-card p-4 p-md-5">
+                                <h4
+                                    class="font-display text-center mb-3 mb-md-4"
+                                    style="color: var(--rose-gold-dark);">
+                                    <i class="bi bi-wallet2 me-2"></i>E-Wallet
+                                </h4>
+                                <div class="row g-3 g-md-4">
+                                    <div class="col-12 col-sm-6">
+                                        <div class="ewallet-item text-center">
+                                            <h5
+                                                class="wallet-name text-success">GoPay
+                                                / OVO</h5>
+                                            <p
+                                                class="wallet-number">0812-3456-7890</p>
+                                            <button class="btn-copy-wallet"
+                                                onclick="copyToClipboard('081234567890', this)">
+                                                <i class="bi bi-clipboard"></i>
+                                                Salin
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-sm-6">
+                                        <div class="ewallet-item text-center">
+                                            <h5
+                                                class="wallet-name text-primary">DANA</h5>
+                                            <p
+                                                class="wallet-number">0813-9876-5432</p>
+                                            <button class="btn-copy-wallet"
+                                                onclick="copyToClipboard('081398765432', this)">
+                                                <i class="bi bi-clipboard"></i>
+                                                Salin
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gift Address -->
+                    <div class="row justify-content-center mt-4 mt-md-5">
+                        <div class="col-12 col-md-8 col-lg-6 reveal">
+                            <div class="address-card p-4 p-md-5 text-center">
+                                <h4 class="font-display mb-3"
+                                    style="color: var(--rose-gold-dark);">
+                                    <i class="bi bi-box-seam me-2"></i>Kirim
+                                    Hadiah
+                                </h4>
+                                <p class="mb-3"
+                                    style="color: var(--text-muted);">Jika ingin
+                                    mengirim hadiah secara fisik:</p>
+                                <div class="address-box">
+                                    <p class="mb-1"><strong
+                                            style="color: var(--rose-gold-dark);">Arif
+                                            Rahman</strong></p>
+                                    <p class="small mb-1">Jl. Kebahagiaan No.
+                                        99, RT 01/RW 02</p>
+                                    <p class="small mb-1">Kel. Cinta, Kec.
+                                        Bahagia</p>
+                                    <p class="small mb-0">Jakarta Selatan,
+                                        12345</p>
+                                </div>
+                                <button class="btn-copy-address mt-3"
+                                    onclick="copyToClipboard('Arif Rahman, Jl. Kebahagiaan No. 99, RT 01/RW 02, Kel. Cinta, Kec. Bahagia, Jakarta Selatan, 12345', this)">
+                                    <i class="bi bi-clipboard me-1"></i> Salin
+                                    Alamat
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- RSVP SECTION -->
+            <!-- ============================================ -->
+            <section id="rsvp" class="py-5 py-md-5">
+                <div class="container">
+                    <!-- Section Header -->
+                    <div class="row justify-content-center mb-5 mb-md-5">
+                        <div class="col-12 col-md-8 col-lg-6 text-center">
+                            <p class="section-subtitle reveal">RSVP</p>
+                            <h2
+                                class="section-title display-6 display-md-4 reveal">Konfirmasi
+                                Kehadiran</h2>
+                            <div class="section-divider mt-3 reveal">
+                                <div class="divider-line mb-2"></div>
+                                <span class="divider-icon"><i
+                                        class="bi bi-envelope-check"></i></span>
+                                <div class="divider-line mt-2"></div>
+                            </div>
+                            <p class="lead mt-3 reveal"
+                                style="color: var(--text-muted);">
+                                Mohon konfirmasi kehadiran Anda sebelum 15
+                                Desember 2025
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- RSVP Form -->
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-8 col-lg-6 mx-auto">
+                            <div class="rsvp-form-card reveal-scale">
+                                <div class="p-4 p-md-5">
+                                    <form id="rsvpForm"
+                                        onsubmit="submitRSVP(event)">
+                                        <!-- Nama -->
+                                        <div class="mb-3 mb-md-4">
+                                            <label for="nama"
+                                                class="form-label">
+                                                <i
+                                                    class="bi bi-person me-1 text-rose-gold"></i>
+                                                Nama Lengkap <span
+                                                    class="text-danger">*</span>
+                                            </label>
+                                            <input type="text"
+                                                class="form-control" id="nama"
+                                                name="nama"
+                                                placeholder="Masukkan nama Anda"
+                                                required>
+                                        </div>
+
+                                        <!-- Email -->
+                                        <div class="mb-3 mb-md-4">
+                                            <label for="email"
+                                                class="form-label">
+                                                <i
+                                                    class="bi bi-envelope me-1 text-rose-gold"></i>
+                                                Email <span
+                                                    class="text-danger">*</span>
+                                            </label>
+                                            <input type="email"
+                                                class="form-control" id="email"
+                                                name="email"
+                                                placeholder="email@contoh.com"
+                                                required>
+                                        </div>
+
+                                        <!-- Telepon -->
+                                        <div class="mb-3 mb-md-4">
+                                            <label for="telepon"
+                                                class="form-label">
+                                                <i
+                                                    class="bi bi-phone me-1 text-rose-gold"></i>
+                                                No. WhatsApp
+                                            </label>
+                                            <input type="tel"
+                                                class="form-control"
+                                                id="telepon" name="telepon"
+                                                placeholder="08xxxxxxxxxx">
+                                        </div>
+
+                                        <!-- Kehadiran -->
+                                        <div class="mb-3 mb-md-4">
+                                            <label class="form-label">
+                                                <i
+                                                    class="bi bi-calendar-check me-1 text-rose-gold"></i>
+                                                Konfirmasi Kehadiran <span
+                                                    class="text-danger">*</span>
+                                            </label>
+                                            <div
+                                                class="d-flex flex-column gap-2">
+                                                <div class="form-check">
+                                                    <input
+                                                        class="form-check-input"
+                                                        type="radio"
+                                                        name="kehadiran"
+                                                        id="hadir" value="Hadir"
+                                                        required>
+                                                    <label
+                                                        class="form-check-label"
+                                                        for="hadir">
+                                                        <i
+                                                            class="bi bi-check-circle text-success me-1"></i>
+                                                        Hadir - Saya akan datang
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input
+                                                        class="form-check-input"
+                                                        type="radio"
+                                                        name="kehadiran"
+                                                        id="ragu"
+                                                        value="Masih Ragu">
+                                                    <label
+                                                        class="form-check-label"
+                                                        for="ragu">
+                                                        <i
+                                                            class="bi bi-question-circle text-warning me-1"></i>
+                                                        Masih Ragu
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input
+                                                        class="form-check-input"
+                                                        type="radio"
+                                                        name="kehadiran"
+                                                        id="tidak"
+                                                        value="Tidak Hadir">
+                                                    <label
+                                                        class="form-check-label"
+                                                        for="tidak">
+                                                        <i
+                                                            class="bi bi-x-circle text-danger me-1"></i>
+                                                        Tidak Hadir - Maaf
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Jumlah Tamu -->
+                                        <div class="mb-3 mb-md-4">
+                                            <label for="jumlahtamu"
+                                                class="form-label">
+                                                <i
+                                                    class="bi bi-people me-1 text-rose-gold"></i>
+                                                Jumlah Tamu
+                                            </label>
+                                            <select class="form-select"
+                                                id="jumlahtamu"
+                                                name="jumlahtamu">
+                                                <option value="1">1
+                                                    Orang</option>
+                                                <option value="2" selected>2
+                                                    Orang</option>
+                                                <option value="3">3
+                                                    Orang</option>
+                                                <option value="4">4
+                                                    Orang</option>
+                                                <option value="5">5
+                                                    Orang</option>
+                                            </select>
+                                        </div>
+
+                                        <!-- Acara -->
+                                        <div class="mb-3 mb-md-4">
+                                            <label class="form-label">
+                                                <i
+                                                    class="bi bi-calendar-event me-1 text-rose-gold"></i>
+                                                Acara yang Akan Dihadiri
+                                            </label>
+                                            <div
+                                                class="d-flex flex-column gap-2">
+                                                <div class="form-check">
+                                                    <input
+                                                        class="form-check-input"
+                                                        type="checkbox"
+                                                        id="acara-akad"
+                                                        name="acara_akad"
+                                                        value="Akad Nikah">
+                                                    <label
+                                                        class="form-check-label"
+                                                        for="acara-akad">
+                                                        Akad Nikah (08:00 -
+                                                        10:00 WIB)
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input
+                                                        class="form-check-input"
+                                                        type="checkbox"
+                                                        id="acara-resepsi"
+                                                        name="acara_resepsi"
+                                                        value="Resepsi" checked>
+                                                    <label
+                                                        class="form-check-label"
+                                                        for="acara-resepsi">
+                                                        Resepsi (11:00 - 14:00
+                                                        WIB)
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Pesan -->
+                                        <div class="mb-3 mb-md-4">
+                                            <label for="pesan"
+                                                class="form-label">
+                                                <i
+                                                    class="bi bi-chat-heart me-1 text-rose-gold"></i>
+                                                Ucapan & Doa
+                                            </label>
+                                            <textarea class="form-control"
+                                                id="pesan" name="pesan" rows="4"
+                                                placeholder="Tuliskan ucapan dan doa untuk kedua mempelai..."></textarea>
+                                        </div>
+
+                                        <!-- Submit -->
+                                        <div class="d-grid mt-4 mt-md-5">
+                                            <button type="submit"
+                                                class="btn btn-submit-rsvp"
+                                                id="btnSubmit">
+                                                <i
+                                                    class="bi bi-send me-2"></i>Kirim
+                                                Konfirmasi
+                                            </button>
+                                        </div>
+                                    </form>
+
+                                    <!-- Success -->
+                                    <div id="rsvpSuccess"
+                                        class="d-none rsvp-success text-center py-4 py-md-5">
+                                        <div class="mb-3">
+                                            <i
+                                                class="bi bi-check-circle success-icon"></i>
+                                        </div>
+                                        <h3 class="font-display mb-2"
+                                            style="color: var(--rose-gold-dark);">Terima
+                                            Kasih!</h3>
+                                        <p
+                                            style="color: var(--text-muted);">Konfirmasi
+                                            Anda telah kami terima.<br>Sampai
+                                            jumpa di hari bahagia kami!</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wishes -->
+                    <div class="row justify-content-center mt-5 mt-md-5">
+                        <div class="col-12 col-md-8 col-lg-6">
+                            <h4
+                                class="text-center font-display mb-3 mb-md-4 reveal"
+                                style="color: var(--rose-gold-dark);">
+                                <i class="bi bi-chat-quote me-2"></i>Ucapan &
+                                Doa dari Tamu
+                            </h4>
+                            <div id="wishesList"
+                                class="d-flex flex-column gap-3 stagger-children">
+                                <!-- Wishes will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============================================ -->
+            <!-- FOOTER -->
+            <!-- ============================================ -->
+            <footer class="py-4 py-md-5 text-center">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-8 col-lg-6">
+                            <h2 class="footer-names display-6 mb-2 mb-md-3">Arif
+                                &amp; Sinta</h2>
+                            <p class="mb-3 mb-md-4"
+                                style="color: var(--text-muted);">20 Desember
+                                2025</p>
+
+                            <div class="section-divider mb-3 mb-md-4">
+                                <div class="divider-line mb-2"></div>
+                                <span class="divider-icon"><i
+                                        class="bi bi-heart-fill"></i></span>
+                                <div class="divider-line mt-2"></div>
+                            </div>
+
+                            <p class="small mb-3"
+                                style="color: var(--text-muted);">
+                                Merupakan suatu kehormatan dan kebahagiaan bagi
+                                kami apabila
+                                Bapak/Ibu/Saudara/i berkenan hadir untuk
+                                memberikan doa restu
+                                kepada kami.
+                            </p>
+                            <p class="small mb-3"
+                                style="color: var(--text-muted);">
+                                Atas kehadiran dan doa restunya, kami
+                                mengucapkan terima kasih.
+                            </p>
+                            <p class="small mb-0"
+                                style="color: var(--rose-gold);">
+                                Wassalamu'alaikum Warahmatullahi Wabarakatuh
+                            </p>
+                            <p class="small mt-3 mb-0"
+                                style="color: var(--text-muted); opacity: 0.4;">
+                                Made with <i class="bi bi-heart-fill"
+                                    style="color: var(--rose-gold);"></i> for
+                                Arif &amp; Sinta
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+        <!-- END MAIN CONTENT -->
+
+        <!-- Audio Toggle (outside main-content so it persists) -->
+        <button id="audioToggle" class="audio-toggle d-none"
+            onclick="toggleAudio()" title="Musik">
+            <i class="bi bi-music-note-beamed" id="audioIcon"></i>
+        </button>
+
+        <!-- Bootstrap 5 JS -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- Config (ganti URL di sini!) -->
+        <script src="config.js"></script>
+        <!-- App Script -->
+        <script src="script.js"></script>
+    </body>
+</html>
